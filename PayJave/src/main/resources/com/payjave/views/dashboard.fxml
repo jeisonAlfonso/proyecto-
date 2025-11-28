@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.payjave.controller.DashboardController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="PayJave" style="-fx-text-fill: #2E86AB; -fx-font-size: 32; -fx-font-weight: bold;">
+            <font>
+                <Font name="System Bold" size="32.0" />
+            </font>
+        </Label>
+        <Label fx:id="welcomeLabel" text="Dashboard" style="-fx-text-fill: #666; -fx-font-size: 18;" />
+    </VBox>
+
+    <!-- Información del Usuario -->
+    <VBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 10; -fx-background-radius: 10; -fx-pref-width: 400;">
+        <Label text="Información de tu cuenta:" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;" />
+
+        <Label fx:id="userInfoLabel" text="Cargando información..." style="-fx-text-fill: #666; -fx-font-size: 14;" wrapText="true" />
+
+        <Separator style="-fx-padding: 10 0 10 0;" />
+
+        <Label text="Próximas funcionalidades:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+        <Label text="• Realizar pagos con QR\n• Consultar saldo\n• Historial de transacciones\n• Gestionar comercios"
+               style="-fx-text-fill: #666; -fx-font-size: 12;" />
+    </VBox>
+
+    <!-- Botones de Acción -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="profileButton" text="Completar Perfil" onAction="#handleProfile"
+                style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 40;" />
+
+        <Button fx:id="logoutButton" text="Cerrar Sesión" onAction="#handleLogout"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 150; -fx-pref-height: 40;" />
+    </HBox>
+</VBox>

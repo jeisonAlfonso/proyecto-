@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.payjave.controller.ProfileController" spacing="20"
+      style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Button fx:id="backButton" text="← Volver al Dashboard" onAction="#handleBack"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 40;"/>
+        <VBox>
+            <Label fx:id="welcomeLabel" style="-fx-font-size: 18pt; -fx-font-weight: bold;"/>
+            <Label fx:id="roleLabel" style="-fx-font-size: 12pt; -fx-text-fill: #666;"/>
+        </VBox>
+    </HBox>
+
+    <TabPane fx:id="profileTabPane" prefHeight="500">
+        <Tab fx:id="profileDataTab" text="Datos del Perfil" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Complete su información personal según su rol:"
+                       style="-fx-font-weight: bold; -fx-font-size: 14pt;"/>
+
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <VBox fx:id="profileFormContainer" spacing="10" style="-fx-padding: 10;"/>
+                </ScrollPane>
+
+                <Button fx:id="saveProfileButton" text="Guardar Perfil"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 150; -fx-pref-height: 40;"/>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="permissionsTab" text="Permisos y Funcionalidades" closable="false">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Información de Permisos según su Rol"
+                       style="-fx-font-weight: bold; -fx-font-size: 14pt;"/>
+
+                <HBox spacing="30" alignment="TOP_LEFT">
+                    <VBox fx:id="allowedFeaturesContainer" spacing="10" prefWidth="400">
+                        <Label text="Funcionalidades Disponibles:"
+                               style="-fx-font-weight: bold; -fx-text-fill: green;"/>
+                    </VBox>
+
+                    <VBox fx:id="restrictedFeaturesContainer" spacing="10" prefWidth="400">
+                        <Label text="Funcionalidades No Disponibles:"
+                               style="-fx-font-weight: bold; -fx-text-fill: red;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="inventoryTab" text="Inventario Disponible" closable="false">
+            <VBox fx:id="inventoryContainer" spacing="15" style="-fx-padding: 20;">
+                <Label text="Gestión de Inventario"
+                       style="-fx-font-weight: bold; -fx-font-size: 14pt;"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="inventorySummaryLabel" text="Cargando inventario..."
+                           style="-fx-font-weight: bold;"/>
+                    <Button fx:id="refreshInventoryButton" text="🔄 Actualizar"
+                            onAction="#handleRefreshInventory"
+                            style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-size: 12; -fx-pref-height: 30;"/>
+                    <Button fx:id="addProductButton" text="➕ Agregar"
+                            onAction="#handleAddProduct"
+                            style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 12; -fx-pref-height: 30;"/>
+                    <Button fx:id="editProductButton" text="✏️ Editar"
+                            onAction="#handleEditProduct"
+                            style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-size: 12; -fx-pref-height: 30;"/>
+                    <Button fx:id="deleteProductButton" text="🗑️ Eliminar"
+                            onAction="#handleDeleteProduct"
+                            style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 12; -fx-pref-height: 30;"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="Productos con Stock Disponible:"
+                       style="-fx-font-weight: bold; -fx-font-size: 12pt;"/>
+
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-max-height: 300;">
+                    <VBox fx:id="productsListContainer" spacing="10" style="-fx-padding: 10;"/>
+                </ScrollPane>
+
+                <VBox spacing="5" style="-fx-padding: 10; -fx-background-color: #f8f9fa; -fx-border-radius: 5;">
+                    <Label text="📊 Resumen de Inventario" style="-fx-font-weight: bold;"/>
+                    <Label text="• Solo se muestran productos con stock disponible"/>
+                    <Label text="• Los productos se ordenan alfabéticamente"/>
+                    <Label text="• Stock bajo se muestra en color naranja"/>
+                    <Label text="• Sin stock se muestra en color rojo"/>
+                </VBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.payjave.controller.LoginController">  <!-- ← CORREGIDO -->
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="PayJave" style="-fx-text-fill: #2E86AB; -fx-font-size: 32; -fx-font-weight: bold;">
+            <font>
+                <Font name="System Bold" size="32.0" />
+            </font>
+        </Label>
+        <Label text="Iniciar Sesión" style="-fx-text-fill: #666; -fx-font-size: 16;" />
+    </VBox>
+
+    <!-- Formulario de Login -->
+    <VBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 10; -fx-background-radius: 10; -fx-pref-width: 400;">
+        <Label text="Ingrese sus credenciales" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;" />
+
+        <VBox spacing="10">
+            <Label text="Correo Institucional:" style="-fx-font-weight: bold;" />
+            <TextField fx:id="emailField" promptText="usuario@javeriana.edu.co" style="-fx-pref-height: 40;" />
+
+            <Label text="Contraseña:" style="-fx-font-weight: bold;" />
+            <PasswordField fx:id="passwordField" promptText="Ingrese su contraseña" style="-fx-pref-height: 40;" />
+        </VBox>
+
+        <!-- Recordar sesión -->
+        <CheckBox fx:id="rememberSessionCheckBox" text="Recordar sesión en este dispositivo" />
+
+        <!-- Botones -->
+        <VBox spacing="10" alignment="CENTER">
+            <Button fx:id="loginButton" text="Iniciar Sesión" onAction="#handleLogin" style="-fx-background-color: #2E86AB; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 200; -fx-pref-height: 40;" />
+
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="¿Olvidó su contraseña?" style="-fx-text-fill: #666;" />
+                <Button fx:id="recoverButton" text="Recuperar aquí" onAction="#handleRecoverPassword" style="-fx-background-color: transparent; -fx-text-fill: #2E86AB; -fx-underline: true; -fx-border-color: transparent;" />
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Mensajes de estado -->
+    <VBox fx:id="messageContainer" alignment="CENTER" visible="false" spacing="10">
+        <Label fx:id="messageLabel" text="" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+        <ProgressIndicator fx:id="progressIndicator" visible="false" />
+    </VBox>
+
+    <!-- Enlace a registro -->
+    <HBox alignment="CENTER" spacing="5">
+        <Label text="¿No tienes cuenta?" style="-fx-text-fill: #666;" />
+        <Button fx:id="registerButton" text="Regístrate aquí" onAction="#handleGoToRegister" style="-fx-background-color: transparent; -fx-text-fill: #2E86AB; -fx-underline: true; -fx-border-color: transparent;" />
+    </HBox>
+</VBox>
